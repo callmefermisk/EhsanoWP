@@ -1,0 +1,188 @@
+/* Blog post accordion cards for MkDocs Material */
+
+.md-post--excerpt.blog-accordion {
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 0.75rem;
+  background-color: var(--md-default-bg-color);
+  margin: 0 0 1rem 0;
+  padding: 0;
+  overflow: hidden;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+}
+
+.md-post--excerpt.blog-accordion:hover {
+  border-color: var(--md-accent-fg-color--transparent);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
+}
+
+[data-md-color-scheme="slate"] .md-post--excerpt.blog-accordion:hover {
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.28);
+}
+
+.md-post--excerpt.blog-accordion.is-open {
+  border-color: var(--md-accent-fg-color);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.08);
+}
+
+/* Remove default Material divider/margin between blog excerpts */
+.md-post--excerpt.blog-accordion + .md-post--excerpt.blog-accordion {
+  margin-top: 1rem;
+}
+
+.blog-accordion__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  width: 100%;
+  padding: 1rem 1.25rem;
+  background: transparent;
+  border: 0;
+  text-align: left;
+  cursor: pointer;
+  color: inherit;
+  font: inherit;
+  transition: background-color 0.2s ease;
+}
+
+.blog-accordion__header:hover {
+  background-color: var(--md-default-fg-color--lightest);
+}
+
+.blog-accordion__header:focus-visible {
+  outline: 2px solid var(--md-accent-fg-color);
+  outline-offset: -2px;
+}
+
+.blog-accordion__meta-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  min-width: 0;
+  flex: 1;
+}
+
+.blog-accordion__meta-wrap .md-post__header {
+  margin: 0;
+  padding: 0;
+}
+
+.blog-accordion__meta-wrap .md-post__meta {
+  margin: 0;
+}
+
+.blog-accordion__title {
+  margin: 0 !important;
+  font-size: 1.15rem !important;
+  font-weight: 700 !important;
+  line-height: 1.35 !important;
+  color: var(--md-default-fg-color);
+}
+
+.blog-accordion.is-open .blog-accordion__title {
+  color: var(--md-accent-fg-color);
+}
+
+.blog-accordion__preview {
+  margin: 0.1rem 0 0 0;
+  font-size: 0.82rem;
+  color: var(--md-default-fg-color--light);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.blog-accordion.is-open .blog-accordion__preview {
+  display: none;
+}
+
+.blog-accordion__chevron {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 999px;
+  background-color: var(--md-default-fg-color--lightest);
+  color: var(--md-default-fg-color--light);
+  transition:
+    transform 0.28s cubic-bezier(0.4, 0, 0.2, 1),
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.blog-accordion.is-open .blog-accordion__chevron {
+  transform: rotate(180deg);
+  background-color: var(--md-accent-fg-color);
+  color: var(--md-accent-bg-color);
+}
+
+/* Smooth CSS grid collapse/expand */
+.blog-accordion__panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.32s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.blog-accordion.is-open .blog-accordion__panel {
+  grid-template-rows: 1fr;
+}
+
+.blog-accordion__panel-inner {
+  overflow: hidden;
+}
+
+.blog-accordion__body {
+  padding: 0 1.25rem 1.25rem 1.25rem;
+  border-top: 1px solid var(--md-default-fg-color--lightest);
+}
+
+.blog-accordion__body .md-post__content {
+  margin-top: 1rem;
+}
+
+.blog-accordion__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+  padding-top: 0.75rem;
+  border-top: 1px dashed var(--md-default-fg-color--lightest);
+  font-size: 0.78rem;
+}
+
+.blog-accordion__link {
+  color: var(--md-accent-fg-color);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.blog-accordion__link:hover {
+  text-decoration: underline;
+}
+
+.blog-accordion__collapse-btn {
+  border: 0;
+  background: transparent;
+  color: var(--md-default-fg-color--light);
+  cursor: pointer;
+  font: inherit;
+  padding: 0.2rem 0.4rem;
+  border-radius: 0.35rem;
+}
+
+.blog-accordion__collapse-btn:hover {
+  color: var(--md-default-fg-color);
+  background-color: var(--md-default-fg-color--lightest);
+}
+
+.blog-accordion__loading {
+  margin: 1rem 0;
+  font-size: 0.85rem;
+  color: var(--md-default-fg-color--light);
+}
